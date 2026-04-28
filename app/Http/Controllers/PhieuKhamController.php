@@ -123,7 +123,7 @@ class PhieuKhamController extends Controller
                     }
                     $phieukham->dichVu()->sync($dataSync);
                 } else {
-                    $phieukham->dichVu()->detach();
+                    $phieukham->dichVu()->detach();         
                 }
             }
         }

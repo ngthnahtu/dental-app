@@ -50,6 +50,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (Auth::user()->trangThai == 0) {
+            Auth::logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Tài khoản của bạn đã bị vô hiệu hóa hoặc ngừng hoạt động.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 
